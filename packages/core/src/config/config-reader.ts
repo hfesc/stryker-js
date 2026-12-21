@@ -1,6 +1,6 @@
-import fs from 'fs';
-import path from 'path';
-import { pathToFileURL } from 'url';
+import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 import {
   PartialStrykerOptions,
@@ -103,7 +103,7 @@ export class ConfigReader {
   ): Promise<PartialStrykerOptions> {
     const fileContent = await fs.promises.readFile(configFile, 'utf-8');
     try {
-      return JSON.parse(fileContent);
+      return JSON.parse(fileContent) as PartialStrykerOptions;
     } catch (err) {
       throw new ConfigReaderError(
         'File contains invalid JSON',

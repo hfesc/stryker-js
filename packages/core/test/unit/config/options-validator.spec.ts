@@ -1,5 +1,5 @@
-import os from 'os';
-import path from 'path';
+import os from 'node:os';
+import path from 'node:path';
 
 import sinon from 'sinon';
 import {
@@ -468,6 +468,13 @@ describe(OptionsValidator.name, () => {
       testInjector.options.concurrency = 4;
       sut.validate(testInjector.options);
       expect(testInjector.options.concurrency).eq(4);
+    });
+
+    it('should merge multiple expected types for invalid concurrency type', () => {
+      breakConfig('concurrency', true);
+      actValidationErrors(
+        'Config option "concurrency" has the wrong type. It should be a number or string, but was a boolean.',
+      );
     });
   });
 
