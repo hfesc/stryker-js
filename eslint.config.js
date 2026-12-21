@@ -47,6 +47,21 @@ export default /** @type {import('typescript-eslint').ConfigArray} */ (
       rules,
     },
     {
+      files: [
+        'packages/api/src/**/*.ts',
+        'packages/util/src/**/*.ts',
+        'packages/typescript-checker/src/**/*.ts',
+        'packages/core/src/config/**/*.ts',
+      ],
+      rules: {
+        '@typescript-eslint/unbound-method': 'error',
+        '@typescript-eslint/no-unsafe-return': 'error',
+        '@typescript-eslint/no-unsafe-assignment': 'error',
+        '@typescript-eslint/no-unsafe-member-access': 'error',
+        '@typescript-eslint/no-unsafe-call': 'error',
+      },
+    },
+    {
       plugins: { 'chai-friendly': pluginChaiFriendly },
       files: ['packages/*/test/**/*.@(ts|js|mts|cts)'],
       rules: {
