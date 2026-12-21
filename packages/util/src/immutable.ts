@@ -23,7 +23,9 @@ export function deepFreeze<T>(target: T): Immutable<T> {
   switch (typeof target) {
     case 'object':
       if (Array.isArray(target)) {
-        return Object.freeze((target as any[]).map(deepFreeze)) as Immutable<T>;
+        return Object.freeze(
+          (target as unknown[]).map(deepFreeze),
+        ) as Immutable<T>;
       }
       if (target instanceof Map) {
         return Object.freeze(
@@ -43,12 +45,15 @@ export function deepFreeze<T>(target: T): Immutable<T> {
           new Set(target.values().map(deepFreeze)),
         ) as unknown as Immutable<T>;
       }
-      return Object.freeze({
-        ...Object.entries(target).reduce<any>((result, [prop, val]) => {
-          result[prop] = deepFreeze(val);
-          return result;
-        }, {}),
-      });
+      return Object.freeze(
+        Object.entries(target).reduce<Record<string, unknown>>(
+          (result, [prop, val]) => {
+            result[prop] = deepFreeze(val);
+            return result;
+          },
+          {},
+        ),
+      ) as Immutable<T>;
     default:
       return target as Immutable<T>;
   }

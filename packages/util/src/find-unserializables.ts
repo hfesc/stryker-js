@@ -47,7 +47,7 @@ export function findUnserializables(
           .filter(notEmpty);
         return things.length ? things : undefined;
       }
-      const thingProto = Object.getPrototypeOf(thing);
+      const thingProto: unknown = Object.getPrototypeOf(thing);
       if (thingProto === Object.prototype || thingProto === null) {
         const things = Object.entries(thing)
           .flatMap(([key, val]) =>

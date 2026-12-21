@@ -1,4 +1,4 @@
-import { createRequire } from 'module';
+import { createRequire } from 'node:module';
 
 /**
  * Require a module from the current working directory (or a different base dir)

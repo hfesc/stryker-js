@@ -8,11 +8,13 @@ export type DeepPartial<T> = {
  * @param overrides
  */
 export function deepMerge<T>(defaults: T, overrides: DeepPartial<T>): void {
-  Object.keys(overrides)
+  const target = defaults as Record<string, unknown>;
+  const source = overrides as Record<string, unknown>;
+  Object.keys(source)
     .filter((key) => key !== '__proto__')
     .forEach((key) => {
-      const defaultValue = (defaults as any)[key];
-      const overrideValue = (overrides as any)[key];
+      const defaultValue = target[key];
+      const overrideValue = source[key];
       if (overrideValue !== undefined) {
         if (
           defaultValue === undefined ||
@@ -20,9 +22,12 @@ export function deepMerge<T>(defaults: T, overrides: DeepPartial<T>): void {
           typeof overrideValue !== 'object' ||
           Array.isArray(defaultValue)
         ) {
-          (defaults as any)[key] = overrideValue;
+          target[key] = overrideValue;
         } else {
-          deepMerge(defaultValue, overrideValue as DeepPartial<T>);
+          deepMerge(
+            defaultValue as Record<string, unknown>,
+            overrideValue as DeepPartial<Record<string, unknown>>,
+          );
         }
       }
     });
