@@ -1,5 +1,5 @@
-import { EOL } from 'os';
-import path from 'path';
+import { EOL } from 'node:os';
+import path from 'node:path';
 
 import type {
   Diagnostic,

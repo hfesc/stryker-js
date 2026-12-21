@@ -1,6 +1,6 @@
-import { createRequire } from 'module';
-import path from 'path';
-import { pathToFileURL } from 'url';
+import { createRequire } from 'node:module';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 export type TypeScriptNativeSyncApi =
   typeof import('@typescript/native/unstable/sync');

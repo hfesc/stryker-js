@@ -1,4 +1,4 @@
-import fs from 'fs';
+import fs from 'node:fs';
 
 import type { FileSystem } from '@typescript/native/unstable/fs';
 import { Mutant } from '@stryker-mutator/api/core';

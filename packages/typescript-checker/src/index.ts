@@ -1,4 +1,4 @@
-import fs from 'fs';
+import fs from 'node:fs';
 
 import { PluginKind, declareFactoryPlugin } from '@stryker-mutator/api/plugin';
 
@@ -10,10 +10,9 @@ export const strykerPlugins = [
 
 export const createTypescriptChecker = create;
 
-export const strykerValidationSchema: typeof import('../schema/typescript-checker-options.json') =
-  JSON.parse(
-    fs.readFileSync(
-      new URL('../schema/typescript-checker-options.json', import.meta.url),
-      'utf-8',
-    ),
-  );
+export const strykerValidationSchema = JSON.parse(
+  fs.readFileSync(
+    new URL('../schema/typescript-checker-options.json', import.meta.url),
+    'utf-8',
+  ),
+) as typeof import('../schema/typescript-checker-options.json');

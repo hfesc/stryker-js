@@ -1,4 +1,4 @@
-import path from 'path';
+import path from 'node:path';
 
 import ts from 'typescript';
 import { propertyPath, Task } from '@stryker-mutator/util';
@@ -263,7 +263,9 @@ export class TypescriptCompiler
       return dependencyFileName;
     }
 
-    const sources: string[] | undefined = JSON.parse(sourceMap.content).sources;
+    const { sources } = JSON.parse(sourceMap.content) as {
+      sources?: string[];
+    };
 
     if (sources?.length === 1) {
       const [sourcePath] = sources;

@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/restrict-template-expressions */
 /* eslint-disable @typescript-eslint/no-base-to-string */
 // TODO: Enable these rules again
-import { EOL } from 'os';
+import { EOL } from 'node:os';
 
 import ts from 'typescript';
 import { Checker, CheckResult, CheckStatus } from '@stryker-mutator/api/check';
@@ -234,7 +234,7 @@ export class TypescriptChecker implements Checker {
   private createErrorText(errors: ts.Diagnostic[]): string {
     return ts.formatDiagnostics(errors, {
       getCanonicalFileName: (fileName) => fileName,
-      getCurrentDirectory: process.cwd,
+      getCurrentDirectory: () => process.cwd(),
       getNewLine: () => EOL,
     });
   }

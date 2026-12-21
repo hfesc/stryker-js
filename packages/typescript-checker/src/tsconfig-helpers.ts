@@ -1,7 +1,13 @@
-import path from 'path';
+import path from 'node:path';
 
 import ts from 'typescript';
 import semver from 'semver';
+
+interface ParsedTsConfigJson {
+  compilerOptions?: Record<string, unknown>;
+  references?: ts.ProjectReference[];
+  [key: string]: unknown;
+}
 
 // Override some compiler options that have to do with code quality. When mutating, we're not interested in the resulting code quality
 // See https://github.com/stryker-mutator/stryker-js/issues/391 for more info
@@ -61,11 +67,12 @@ export function determineBuildModeEnabled(tsconfigFileName: string): boolean {
  * @param useBuildMode whether or not `--build` mode is used
  */
 export function overrideOptions(
-  parsedConfig: { config?: any },
+  parsedConfig: { config?: ParsedTsConfigJson },
   useBuildMode: boolean,
 ): string {
-  const compilerOptions = {
-    ...parsedConfig.config?.compilerOptions,
+  const rawConfig = parsedConfig.config;
+  const compilerOptions: Record<string, unknown> = {
+    ...rawConfig?.compilerOptions,
     ...COMPILER_OPTIONS_OVERRIDES,
     ...(useBuildMode
       ? LOW_EMIT_OPTIONS_FOR_PROJECT_REFERENCES
@@ -92,7 +99,7 @@ export function overrideOptions(
   }
 
   return JSON.stringify({
-    ...parsedConfig.config,
+    ...rawConfig,
     compilerOptions,
   });
 }
@@ -103,11 +110,11 @@ export function overrideOptions(
  * @param fromDirName The directory where to resolve from
  */
 export function retrieveReferencedProjects(
-  parsedConfig: { config?: any },
+  parsedConfig: { config?: ParsedTsConfigJson },
   fromDirName: string,
 ): string[] {
   if (Array.isArray(parsedConfig.config?.references)) {
-    return parsedConfig.config?.references.map(
+    return parsedConfig.config.references.map(
       (reference: ts.ProjectReference) =>
         path.resolve(fromDirName, ts.resolveProjectReferencePath(reference)),
     );
